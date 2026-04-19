@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中唐藩镇割据互动教学平台 | 高中历史省级优质课</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@0.100.0/dist/lucide.min.js" defer></script>
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --accent: #C03A2B;
+            --success: #27AE60;
+            --warn: #F39C12;
+            --error: #E74C3C;
+            --bg-light: #F8F9FA;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --border: #DEE2E6;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 布局系统 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-cols-12 {
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .col-span-8 {
+            grid-column: span 8;
+        }
+
+        .col-span-4 {
+            grid-column: span 4;
+        }
+
+        .col-span-3 {
+            grid-column: span 3;
+        }
+
+        .col-span-9 {
+            grid-column: span 9;
+        }
+
+        /* 排版 */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 24px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .text-sm {
+            font-size: 14px;
+        }
+
+        .text-xs {
+            font-size: 12px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* 卡片组件 */
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .card-header {
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 按钮和交互元素 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a2530;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+        }
+
+        /* 表单元素 */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e9ecef;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* 地图容器 */
+        .map-container {
+            position: relative;
+            height: 500px;
+            background: #e9f2fa;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .map-region {
+            position: absolute;
+            border: 1px solid rgba(44, 62, 80, 0.5);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            pointer-events: auto;
+        }
+
+        .map-region:hover {
+            opacity: 0.9;
+        }
+
+        .map-region.active {
+            border: 2px solid var(--accent);
+            z-index: 10;
+        }
+
+        .map-region-label {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        /* 藩镇类型颜色 */
+        .he-suo {
+            background: rgba(192, 58, 43, 0.2);
+        }
+        .zhong-yuan {
+            background: rgba(39, 174, 96, 0.2);
+        }
+        .bian-jiang {
+            background: rgba(243, 156, 18, 0.2);
+        }
+        .dong-nan {
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        /* 时间轴 */
+        .timeline {
+            display: flex;
+            height: 60px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timeline-track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--border);
+            transform: translateY(-50%);
+        }
+
+        .timeline-handle {
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-label {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        /* 模拟器面板 */
+        .simulator-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .simulator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .simulator-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .simulator-controls {
+            display: grid;
+            gap: 16px;
+        }
+
+        .data-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .data-value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent);
+        }
+
+        /* 图表 */
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 16px 0;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -24px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* 弹窗 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .grid-cols-12 {
+                grid-template-columns: 1fr;
+            }
+            
+            .col-span-8, .col-span-4, .col-span-3, .col-span-9 {
+                grid-column: span 1;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-cols-2, .grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        /* 辅助类 */
+        .mt-4 { margin-top: 16px; }
+        .mt-6 { margin-top: 24px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .p-4 { padding: 16px; }
+        .py-4 { padding-top: 16px; padding-bottom: 16px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .bg-primary { background-color: var(--primary); }
+        .text-white { color: white; }
+        .rounded { border-radius: 8px; }
+        .shadow { box-shadow: var(--card-shadow); }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-4 { gap: 16px; }
+        .w-full { width: 100%; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="bg-primary text-white py-4 shadow">
+        <div class="container flex justify-between items-center">
+            <h1 class="text-white">中唐藩镇割据互动教学平台</h1>
+            <div class="flex gap-4">
+                <button class="btn btn-outline text-white">学习目标</button>
+                <button class="btn btn-outline text-white">术语表</button>
+                <button class="btn btn-outline text-white" id="reset-btn">重置</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-6">
+        <!-- 学习目标卡片 -->
+        <div class="card mb-6">
+            <h2>学习目标</h2>
+            <div class="grid grid-cols-3 gap-4 mt-4">
+                <div class="card">
+                    <h3>地理定位</h3>
+                    <p>在地图上准确标出河朔三镇等主要藩镇位置，正确率≥95%</p>
+                </div>
+                <div class="card">
+                    <h3>财政分析</h3>
+                    <p>通过模拟器分析藩镇割据对中央财政收入的影响，完成3组数据对比分析</p>
+                </div>
+                <div class="card">
+                    <h3>类型对比</h3>
+                    <p>对比不同类型藩镇的特点，在决策模拟中达成85%正确率</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="grid grid-cols-12 gap-6">
+            <!-- 地图和时间轴 -->
+            <div class="col-span-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>唐朝藩镇分布图 (755-907年)</h2>
+                        <div class="btn-group">
+                            <button class="btn btn-outline" data-type="he-suo">河朔型</button>
+                            <button class="btn btn-outline" data-type="zhong-yuan">中原型</button>
+                            <button class="btn btn-outline" data-type="bian-jiang">边疆型</button>
+                            <button class="btn btn-outline" data-type="dong-nan">东南型</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 地图容器 -->
+                    <div class="map-container mt-4">
+                        <div class="map-overlay">
+                            <!-- 河朔三镇 -->
+                            <div class="map-region he-suo" style="top: 30%; left: 50%; width: 20%; height: 15%;" data-region="成德镇">
+                                <div class="map-region-label">成德镇</div>
+                            </div>
+                            <div class="map-region he-suo" style="top: 25%; left: 60%; width: 18%; height: 12%;" data-region="魏博镇">
+                                <div class="map-region-label">魏博镇</div>
+                            </div>
+                            <div class="map-region he-suo" style="top: 35%; left: 65%; width: 15%; height: 18%;" data-region="卢龙镇">
+                                <div class="map-region-label">卢龙镇</div>
+                            </div>
+                            
+                            <!-- 其他藩镇 -->
+                            <div class="map-region zhong-yuan" style="top: 45%; left: 40%; width: 12%; height: 10%;" data-region="宣武镇">
+                                <div class="map-region-label">宣武镇</div>
+                            </div>
+                            <div class="map-region dong-nan" style="top: 60%; left: 55%; width: 15%; height: 12%;" data-region="淮南镇">
+                                <div class="map-region-label">淮南镇</div>
+                            </div>
+                            <div class="map-region bian-jiang" style="top: 75%; left: 70%; width: 10%; height: 15%;" data-region="岭南镇">
+                                <div class="map-region-label">岭南镇</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间轴 -->
+                    <div class="mt-6">
+                        <h3>时间轴</h3>
+                        <div class="timeline mt-4" id="timeline">
+                            <div class="timeline-track"></div>
+                            <div class="timeline-handle" style="left: 20%;" data-year="755">
+                                <div class="timeline-label">755年 安史之乱</div>
+                            </div>
+                            <div class="timeline-handle" style="left: 50%;" data-year="780">
+                                <div class="timeline-label">780年 两税法实施</div>
+                            </div>
+                            <div class="timeline-handle" style="left: 80%;" data-year="817">
+                                <div class="timeline-label">817年 元和削藩</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 信息面板 -->
+            <div class="col-span-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 id="region-title">藩镇信息</h2>
+                        <button class="btn btn-outline" id="toggle-transport">漕运路线</button>
+                    </div>
+                    
+                    <div class="mt-4" id="region-info">
+                        <div class="text-center py-8">
+                            <p>请点击地图上的藩镇区域查看详细信息</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 政策模拟器 -->
+        <div class="grid grid-cols-12 gap-6 mt-6">
+            <div class="col-span-9">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>中央财政政策模拟器</h2>
+                        <div class="flex gap-2">
+                            <button class="btn btn-outline" id="reset-simulator">重置</button>
+                            <button class="btn btn-primary" id="compare-btn">对比分析</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-4">
+                        <div class="simulator-panel">
+                            <div class="simulator-header">
+                                <div class="simulator-title">地方留成比例</div>
+                                <div class="data-value" id="local-ratio-value">65%</div>
+                            </div>
+                            <input type="range" min="10" max="90" value="65" class="slider" id="local-ratio-slider">
+                            <div class="data-display">
+                                <span>10%</span>
+                                <span>90%</span>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <div class="simulator-header">
+                                    <div class="simulator-title">漕运效率</div>
+                                    <div class="data-value" id="transport-efficiency-value">72%</div>
+                                </div>
+                                <input type="range" min="0" max="100" value="72" class="slider" id="transport-efficiency-slider">
+                            </div>
+                        </div>
+                        
+                        <div class="simulator-panel">
+                            <h3 class="simulator-title mb-4">财政收入影响</h3>
+                            <div class="chart-container" id="revenue-chart">
+                                <div class="chart-bar" style="height: 40%;">
+                                    <div class="chart-label">河朔</div>
+                                </div>
+                                <div class="chart-bar" style="height: 85%;">
+                                    <div class="chart-label">中原</div>
+                                </div>
+                                <div class="chart-bar" style="height: 65%;">
+                                    <div class="chart-label">边疆</div>
+                                </div>
+                                <div class="chart-bar" style="height: 95%;">
+                                    <div class="chart-label">东南</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <div class="flex justify-between mb-2">
+                                    <span>中央财政收入:</span>
+                                    <strong class="text-accent" id="central-revenue">8,450,000贯</strong>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span>控制力指数:</span>
+                                    <strong id="control-index">62/100</strong>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>叛乱概率:</span>
+                                    <strong class="text-error" id="rebellion-prob">28%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-span-3">
+                <div class="card">
+                    <h2>概念测验</h2>
+                    <div class="mt-4">
+                        <p class="font-mono mb-4">"河朔三镇是否完全独立于唐朝中央政府？"</p>
+                        <div class="btn-group flex-col">
+                            <button class="btn btn-outline" data-answer="false">是，完全独立</button>
+                            <button class="btn btn-outline" data-answer="true">否，名义上隶属</button>
+                            <button class="btn btn-outline" data-answer="partial">视情况而定</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3>核心知识点</h3>
+                        <ul class="mt-4" style="list-style-position: inside;">
+                            <li class="mb-2">藩镇类型划分</li>
+                            <li class="mb-2">中央与地方权力关系</li>
+                            <li class="mb-2">两税制改革</li>
+                            <li>漕运体系</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 评估弹窗 -->
+    <div class="modal" id="assessment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>藩镇分析评估</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 内容由JS动态生成 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="continue-btn">继续探索</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 藩镇数据
+        const fanzhenData = {
+            '成德镇': {
+                name: '成德镇',
+                type: 'he-suo',
+                governor: '李宝臣',
+                troops: '54,000人',
+                tax: '1,200,000贯',
+                ratio: '15%',
+                loyalty: '低',
+                timeline: [
+                    { period: '762-781', governor: '李宝臣' },
+                    { period: '781-782', governor: '李惟岳' },
+                    { period: '782-801', governor: '王武俊' }
+                ]
+            },
+            '魏博镇': {
+                name: '魏博镇',
+                type: 'he-suo',
+                governor: '田承嗣',
+                troops: '48,000人',
+                tax: '980,000贯',
+                ratio: '12%',
+                loyalty: '低',
+                timeline: [
+                    { period: '763-779', governor: '田承嗣' },
+                    { period: '779-796', governor: '田悦' },
+                    { period: '796-812', governor: '田季安' }
+                ]
+            },
+            '卢龙镇': {
+                name: '卢龙镇',
+                type: 'he-suo',
+                governor: '李怀仙',
+                troops: '62,000人',
+                tax: '1,350,000贯',
+                ratio: '18%',
+                loyalty: '中',
+                timeline: [
+                    { period: '763-768', governor: '李怀仙' },
+                    { period: '768-775', governor: '朱希彩' },
+                    { period: '775-785', governor: '朱泚' }
+                ]
+            },
+            '宣武镇': {
+                name: '宣武镇',
+                type: 'zhong-yuan',
+                governor: '刘玄佐',
+                troops: '35,000人',
+                tax: '850,000贯',
+                ratio: '45%',
+                loyalty: '高',
+                timeline: [
+                    { period: '779-792', governor: '刘玄佐' },
+                    { period: '792-799', governor: '刘士宁' },
+                    { period: '799-806', governor: '韩弘' }
+                ]
+            },
+            '淮南镇': {
+                name: '淮南镇',
+                type: 'dong-nan',
+                governor: '杜佑',
+                troops: '28,000人',
+                tax: '2,100,000贯',
+                ratio: '75%',
+                loyalty: '高',
+                timeline: [
+                    { period: '787-803', governor: '杜佑' },
+                    { period: '803-806', governor: '王锷' },
+                    { period: '806-813', governor: '李吉甫' }
+                ]
+            },
+            '岭南镇': {
+                name: '岭南镇',
+                type: 'bian-jiang',
+                governor: '李复',
+                troops: '18,000人',
+                tax: '320,000贯',
+                ratio: '60%',
+                loyalty: '中',
+                timeline: [
+                    { period: '789-795', governor: '李复' },
+                    { period: '795-798', governor: '王锷' },
+                    { period: '798-802', governor: '杨於陵' }
+                ]
+            }
+        };
+
+        // 时间点数据
+        const timelineData = {
+            '755': {
+                events: ['安禄山起兵反唐', '潼关失守', '唐玄宗逃往蜀地'],
+                controlIndex: 35,
+                revenue: '5,200,000贯'
+            },
+            '780': {
+                events: ['两税法正式实施', '中央财政改革', '藩镇税收规范化'],
+                controlIndex: 50,
+                revenue: '7,800,000贯'
+            },
+            '817': {
+                events: ['唐宪宗削藩战争', '平定淮西叛乱', '中央权威短暂恢复'],
+                controlIndex: 75,
+                revenue: '9,500,000贯'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM元素引用
+            const regions = document.querySelectorAll('.map-region');
+            const typeButtons = document.querySelectorAll('.btn-group .btn[data-type]');
+            const timelineHandles = document.querySelectorAll('.timeline-handle');
+            const quizButtons = document.querySelectorAll('.btn-group .btn[data-answer]');
+            const modal = document.getElementById('assessment-modal');
+            const modalBody = document.getElementById('modal-body');
+            const closeBtn = document.querySelector('.close-btn');
+            const continueBtn = document.getElementById('continue-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resetSimulatorBtn = document.getElementById('reset-simulator');
+            const toggleTransportBtn = document.getElementById('toggle-transport');
+            const localRatioSlider = document.getElementById('local-ratio-slider');
+            const transportEfficiencySlider = document.getElementById('transport-efficiency-slider');
+            const localRatioValue = document.getElementById('local-ratio-value');
+            const transportEfficiencyValue = document.getElementById('transport-efficiency-value');
+            const centralRevenue = document.getElementById('central-revenue');
+            const controlIndex = document.getElementById('control-index');
+            const rebellionProb = document.getElementById('rebellion-prob');
+            const regionTitle = document.getElementById('region-title');
+            const regionInfo = document.getElementById('region-info');
+            const revenueChart = document.getElementById('revenue-chart');
+            const compareBtn = document.getElementById('compare-btn');
+            
+            // 当前状态
+            let currentRegion = null;
+            let currentYear = '780';
+            let transportVisible = false;
+            let simulatorHistory = [];
+            
+            // 初始化页面
+            initPage();
+            
+            // 地图区域点击交互
+            regions.forEach(region => {
+                region.addEventListener('click', function() {
+                    // 移除所有active状态
+                    regions.forEach(r => r.classList.remove('active'));
+                    // 添加当前active状态
+                    this.classList.add('active');
+                    
+                    // 获取区域名称
+                    const regionName = this.dataset.region;
+                    currentRegion = regionName;
+                    
+                    // 更新信息面板
+                    updateRegionInfo(regionName);
+                });
+            });
+            
+            // 藩镇类型筛选
+            typeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    
+                    // 重置所有按钮状态
+                    typeButtons.forEach(btn => btn.classList.remove('btn-primary'));
+                    
+                    // 激活当前按钮
+                    this.classList.add('btn-primary');
+                    
+                    // 显示对应类型的藩镇
+                    regions.forEach(region => {
+                        if (type === 'all' || region.classList.contains(type)) {
+                            region.style.display = 'block';
+                        } else {
+                            region.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 时间轴拖拽交互
+            timelineHandles.forEach(handle => {
+                handle.addEventListener('mousedown', startDrag);
+                handle.addEventListener('touchstart', startDrag);
+            });
+            
+            // 概念测验
+            quizButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const isCorrect = this.dataset.answer === 'true';
+                    showAssessment(isCorrect);
+                });
+            });
+            
+            // 关闭弹窗
+            closeBtn.addEventListener('click', closeModal);
+            continueBtn.addEventListener('click', closeModal);
+            
+            // 重置按钮
+            resetBtn.addEventListener('click', resetPage);
+            resetSimulatorBtn.addEventListener('click', resetSimulator);
+            
+            // 漕运路线切换
+            toggleTransportBtn.addEventListener('click', toggleTransport);
+            
+            // 政策模拟器滑块
+            localRatioSlider.addEventListener('input', updateSimulator);
+            transportEfficiencySlider.addEventListener('input', updateSimulator);
+            
+            // 对比分析按钮
+            compareBtn.addEventListener('click', showComparison);
+            
+            // 初始化页面
+            function initPage() {
+                // 默认显示河朔三镇信息
+                updateRegionInfo('成德镇');
+                regions[0].classList.add('active');
+                
+                // 默认激活780年时间点
+                updateTimeline('780');
+                
+                // 初始化模拟器
+                updateSimulator();
+            }
+            
+            // 更新藩镇信息
+            function updateRegionInfo(regionName) {
+                const data = fanzhenData[regionName];
+                if (!data) return;
+                
+                regionTitle.textContent = regionName + "信息";
+                
+                let html = `
+                    <div class="flex justify-between mb-2">
+                        <span>节度使:</span>
+                        <strong>${data.governor}</strong>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>兵力:</span>
+                        <strong>${data.troops}</strong>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>年赋税:</span>
+                        <strong>${data.tax}</strong>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>上缴比例:</span>
+                        <strong class="text-accent">${data.ratio}</strong>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span>依附度:</span>
+                        <strong>${data.loyalty}</strong>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3>节度使更替</h3>
+                        <div class="mt-4">
+                `;
+                
+                data.timeline.forEach(item => {
+                    html += `
+                        <div class="flex justify-between py-2 border-b border-border">
+                            <span>${item.period}</span>
+                            <strong>${item.governor}</strong>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+                
+                regionInfo.innerHTML = html;
+            }
+            
+            // 更新时间轴
+            function updateTimeline(year) {
+                currentYear = year;
+                const data = timelineData[year];
+                
+                // 更新地图显示（模拟不同时间点的藩镇状态）
+                // 这里可以根据年份调整藩镇的显示状态
+            }
+            
+            // 开始拖拽时间轴
+            function startDrag(e) {
+                e.preventDefault();
+                const handle = this;
+                const timeline = document.getElementById('timeline');
+                const timelineRect = timeline.getBoundingClientRect();
+                const timelineWidth = timelineRect.width;
+                
+                function moveHandler(e) {
+                    const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                    if (!clientX) return;
+                    
+                    const x = clientX - timelineRect.left;
+                    let percent = (x / timelineWidth) * 100;
+                    
+                    // 限制在0-100%范围内
+                    percent = Math.max(0, Math.min(100, percent));
+                    
+                    // 更新手柄位置
+                    handle.style.left = `${percent}%`;
+                    
+                    // 找到最近的时间点
+                    const years = Array.from(timelineHandles).map(h => parseInt(h.dataset.year));
+                    const currentYear = Math.round(percent / 100 * (years[years.length - 1] - years[0]) + years[0]);
+                    
+                    // 更新显示的时间标签
+                    const label = handle.querySelector('.timeline-label');
+                    label.textContent = `${currentYear}年`;
+                }
+                
+                function endHandler() {
+                    document.removeEventListener('mousemove', moveHandler);
+                    document.removeEventListener('touchmove', moveHandler);
+                    document.removeEventListener('mouseup', endHandler);
+                    document.removeEventListener('touchend', endHandler);
+                    
+                    // 更新到最近的标准时间点
+                    const percent = parseFloat(handle.style.left);
+                    const years = [755, 780, 817];
+                    const distances = years.map(year => Math.abs(percent - ((year - 755) / (817 - 755) * 100)));
+                    const minIndex = distances.indexOf(Math.min(...distances));
+                    
+                    handle.style.left = `${((years[minIndex] - 755) / (817 - 755)) * 100}%`;
+                    updateTimeline(years[minIndex].toString());
+                }
+                
+                document.addEventListener('mousemove', moveHandler);
+                document.addEventListener('touchmove', moveHandler);
+                document.addEventListener('mouseup', endHandler);
+                document.addEventListener('touchend', endHandler);
+            }
+            
+            // 显示评估结果
+            function showAssessment(isCorrect) {
+                modalBody.innerHTML = `
+                    <div class="text-center mb-6">
+                        <div class="text-4xl ${isCorrect ? 'text-success' : 'text-error'} mb-2">${isCorrect ? '✓' : '✗'}</div>
+                        <h3 class="${isCorrect ? 'text-success' : 'text-error'}">${isCorrect ? '回答正确！' : '回答错误'}</h3>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>历史解析</h4>
+                        <p class="mt-2">河朔三镇虽拥兵自重，但节度使仍需唐朝任命，名义上仍属唐臣。《资治通鉴》载："虽称藩臣，实非王臣"，反映其半独立状态。</p>
+                        <p class="mt-2 font-mono text-sm bg-bg-light p-3 rounded">"河北诸镇，虽怀忠节，然自安史之后，藩镇擅地，朝廷不能制。" ——《资治通鉴·唐纪》</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="card">
+                            <h4>权力结构</h4>
+                            <ul class="mt-2">
+                                <li>军权：自主募兵</li>
+                                <li>财权：截留赋税</li>
+                                <li>行政权：自置官吏</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>两税法影响</h4>
+                            <ul class="mt-2">
+                                <li>中央税收减少</li>
+                                <li>地方财政增强</li>
+                                <li>藩镇经济独立</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                modal.classList.add('active');
+            }
+            
+            // 关闭弹窗
+            function closeModal() {
+                modal.classList.remove('active');
+            }
+            
+            // 重置页面
+            function resetPage() {
+                // 重置地图选择
+                regions.forEach(r => r.classList.remove('active'));
+                regions[0].classList.add('active');
+                updateRegionInfo('成德镇');
+                
+                // 重置时间轴
+                timelineHandles.forEach(handle => {
+                    if (handle.dataset.year === '780') {
+                        handle.style.left = '50%';
+                    }
+                });
+                updateTimeline('780');
+                
+                // 重置模拟器
+                resetSimulator();
+                
+                // 关闭弹窗
+                closeModal();
+            }
+            
+            // 重置模拟器
+            function resetSimulator() {
+                localRatioSlider.value = 65;
+                transportEfficiencySlider.value = 72;
+                updateSimulator();
+                simulatorHistory = [];
+            }
+            
+            // 切换漕运路线显示
+            function toggleTransport() {
+                transportVisible = !transportVisible;
+                const mapContainer = document.querySelector('.map-container');
+                
+                if (transportVisible) {
+                    // 添加漕运路线（这里简化为添加一条线）
+                    const transportLine = document.createElement('div');
+                    transportLine.className = 'transport-line';
+                    transportLine.style.position = 'absolute';
+                    transportLine.style.top = '70%';
+                    transportLine.style.left = '55%';
+                    transportLine.style.width = '30%';
+                    transportLine.style.height = '2px';
+                    transportLine.style.backgroundColor = '#C03A2B';
+                    transportLine.style.transform = 'rotate(-20deg)';
+                    transportLine.style.zIndex = '5';
+                    
+                    mapContainer.appendChild(transportLine);
+                    toggleTransportBtn.textContent = '隐藏漕运路线';
+                } else {
+                    const lines = document.querySelectorAll('.transport-line');
+                    lines.forEach(line => line.remove());
+                    toggleTransportBtn.textContent = '漕运路线';
+                }
+            }
+            
+            // 更新政策模拟器
+            function updateSimulator() {
+                const localRatio = parseInt(localRatioSlider.value);
+                const transportEfficiency = parseInt(transportEfficiencySlider.value);
+                
+                // 更新显示值
+                localRatioValue.textContent = `${localRatio}%`;
+                transportEfficiencyValue.textContent = `${transportEfficiency}%`;
+                
+                // 计算财政收入
+                const baseRevenue = 10000000;
+                const revenue = Math.round(baseRevenue * (localRatio / 100) * (transportEfficiency / 100));
+                centralRevenue.textContent = revenue.toLocaleString() + '贯';
+                
+                // 计算控制力指数
+                const control = Math.max(0, 100 - localRatio - (100 - transportEfficiency) / 2);
+                controlIndex.textContent = `${Math.round(control)}/100`;
+                
+                // 计算叛乱概率
+                const rebellion = Math.min(100, Math.max(0, (100 - localRatio) * 0.4 + (100 - transportEfficiency) * 0.2));
+                rebellionProb.textContent = `${Math.round(rebellion)}%`;
+                
+                // 更新图表
+                const bars = revenueChart.querySelectorAll('.chart-bar');
+                const heights = [
+                    40 - (localRatio - 65) * 0.2,
+                    85 - (localRatio - 65) * 0.1,
+                    65 - (localRatio - 65) * 0.15,
+                    95 - (localRatio - 65) * 0.05
+                ];
+                
+                bars.forEach((bar, index) => {
+                    bar.style.height = `${Math.max(5, heights[index])}%`;
+                });
+            }
+            
+            // 显示对比分析
+            function showComparison() {
+                const currentRatio = parseInt(localRatioSlider.value);
+                const currentEfficiency = parseInt(transportEfficiencySlider.value);
+                
+                // 保存当前状态到历史
+                simulatorHistory.push({
+                    ratio: currentRatio,
+                    efficiency: currentEfficiency,
+                    revenue: centralRevenue.textContent,
+                    control: controlIndex.textContent,
+                    rebellion: rebellionProb.textContent
+                });
+                
+                // 最多保存3组数据
+                if (simulatorHistory.length > 3) {
+                    simulatorHistory.shift();
+                }
+                
+                // 显示对比弹窗
+                let comparisonHtml = '<h3 class="text-center mb-4">政策对比分析</h3>';
+                
+                if (simulatorHistory.length < 2) {
+                    comparisonHtml += '<p class="text-center py-4">请调整政策参数并点击"对比分析"按钮添加更多数据</p>';
+                } else {
+                    comparisonHtml += '<div class="grid grid-cols-3 gap-4">';
+                    
+                    simulatorHistory.forEach((data, index) => {
+                        comparisonHtml += `
+                            <div class="card">
+                                <h4>方案 ${index + 1}</h4>
+                                <div class="mt-2">
+                                    <p>地方留成: ${data.ratio}%</p>
+                                    <p>漕运效率: ${data.efficiency}%</p>
+                                    <p class="mt-2">财政收入: <strong>${data.revenue}</strong></p>
+                                    <p>控制力: <strong>${data.control}</strong></p>
+                                    <p>叛乱概率: <strong class="${parseInt(data.rebellion) > 30 ? 'text-error' : 'text-success'}">${data.rebellion}</strong></p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    comparisonHtml += '</div>';
+                }
+                
+                modalBody.innerHTML = comparisonHtml;
+                modal.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
